@@ -86,6 +86,8 @@ RUN jarvis --help >/dev/null && \
     jarvis serve --help >/dev/null && \
     python -c "import openjarvis.server.app; import openjarvis.engine.cloud; print('OpenJarvis runtime imports ok')"
 
+COPY --chown=openjarvis:openjarvis --chmod=755 deploy/docker/render-entrypoint.sh /usr/local/bin/openjarvis-render-entrypoint
+
 EXPOSE 8000
 
 # Keep `jarvis` as the image entrypoint so Docker and Compose command overrides
