@@ -80,10 +80,15 @@ RUN groupadd --system --gid 10001 openjarvis && \
 ENV HOME=/home/openjarvis
 USER openjarvis
 
-EXPOSE 8000
+# Fail the image build if the installed runtime entrypoint, CLI command tree,
+# or API server imports are broken. Run as the same unprivileged user as Render.
+RUN jarvis --help >/dev/null && \
+    jarvis serve --help >/dev/null && \
+    python -c "import openjarvis.server.app; import openjarvis.engine.cloud; print('OpenJarvis runtime imports ok')"
 
-# Keep `jarvis` as the image entrypoint so Docker and Compose command overrides
-# remain subcommands (for example, `docker run IMAGE serve ...`). Platforms
-# such as Render replace CMD while preserving this entrypoint.
+EXPOSE 10000
+
+# Keep all Render startup arguments in the image CMD. Render's Blueprint leaves
+# dockerCommand unset so the ENTRYPOINT receives this exact argument vector.
 ENTRYPOINT ["jarvis"]
-CMD ["serve", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["serve", "--host", "0.0.0.0", "--port", "10000", "--engine", "cloud", "--model", "gpt-4o-mini"]
