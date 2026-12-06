@@ -43,7 +43,9 @@ export default defineConfig({
     }),
   ],
   build: {
-    outDir: '../src/openjarvis/server/static',
+    // Vercel builds only the standalone SPA; the Docker build embeds it into
+    // FastAPI's static directory for the single-origin Render deployment.
+    outDir: process.env.VERCEL ? 'dist' : '../src/openjarvis/server/static',
     emptyOutDir: true,
     // Preserve the Vite 6 browser baseline for existing desktop webviews.
     target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
