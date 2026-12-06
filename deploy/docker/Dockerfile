@@ -94,4 +94,4 @@ EXPOSE 8000
 # remain subcommands (for example, `docker run IMAGE serve ...`). Platforms
 # such as Render replace CMD while preserving this entrypoint.
 ENTRYPOINT ["/usr/local/bin/openjarvis-render-entrypoint"]
-CMD ["serve", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["serve", "--host", "0.0.0.0", "--port", "10000", "--engine", "cloud", "--model", "gpt-4o-mini"]
