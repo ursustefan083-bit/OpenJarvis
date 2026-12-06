@@ -80,6 +80,12 @@ RUN groupadd --system --gid 10001 openjarvis && \
 ENV HOME=/home/openjarvis
 USER openjarvis
 
+# Fail the image build if the installed runtime entrypoint, CLI command tree,
+# or API server imports are broken. Run as the same unprivileged user as Render.
+RUN jarvis --help >/dev/null && \
+    jarvis serve --help >/dev/null && \
+    python -c "import openjarvis.server.app; import openjarvis.engine.cloud; print('OpenJarvis runtime imports ok')"
+
 EXPOSE 8000
 
 # Keep `jarvis` as the image entrypoint so Docker and Compose command overrides
