@@ -86,12 +86,8 @@ RUN jarvis --help >/dev/null && \
     jarvis serve --help >/dev/null && \
     python -c "import openjarvis.server.app; import openjarvis.engine.cloud; print('OpenJarvis runtime imports ok')"
 
-COPY --chown=openjarvis:openjarvis --chmod=755 deploy/docker/render-entrypoint.sh /usr/local/bin/openjarvis-render-entrypoint
-
 EXPOSE 8000
 
-# Keep `jarvis` as the image entrypoint so Docker and Compose command overrides
-# remain subcommands (for example, `docker run IMAGE serve ...`). Platforms
-# such as Render replace CMD while preserving this entrypoint.
-ENTRYPOINT ["/usr/local/bin/openjarvis-render-entrypoint"]
+# Keep the CLI as the image entrypoint; Render uses this CMD directly.
+ENTRYPOINT ["jarvis"]
 CMD ["serve", "--host", "0.0.0.0", "--port", "10000", "--engine", "cloud", "--model", "gpt-4o-mini"]
